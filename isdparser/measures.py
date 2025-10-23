@@ -23,9 +23,10 @@ class Position(object):
 
 
 class Measure(object):
-    __slots__ = ('_name', '_position', '_missing', '_value')
-    
-    def __init__(self, name: str, position: Position, missing: Optional[str]=None) -> None:
+    __slots__ = '_name', '_position', '_missing', '_value'
+
+    def __init__(self, name: str, position: Position, missing: Optional[str
+        ]=None) ->None:
         """A basic measure found in the isd string, represented as 
 
         Args:
@@ -34,59 +35,54 @@ class Measure(object):
             missing (str, optional): If provided, the value represented as missing.
                 Often something like `9999`. Defaults to None.
         """
-        self._name = name 
-        self._position = position # easier to map  
-        self._missing = missing 
+        self._name = name
+        self._position = position
+        self._missing = missing
         self._value = None
-        
-    @property 
-    def name(self) -> str:
+
+    @property
+    def name(self) ->str:
         """Get the name of the Measure
 
         Returns:
             str: The name of the Measure
         """
         return self._name
-    
-    @property 
-    def start(self) -> int:
+
+    @property
+    def start(self) ->int:
         """Retrieve the start from the underlying position. Subtracts 1 from this
         value to give the python list position for a slice.
 
         Returns:
             int: Provided start position - 1
         """
-        return self._position.start - 1 
+        return self._position.start - 1
 
-    @property 
-    def end(self) -> int:
+    @property
+    def end(self) ->int:
         """Retrieve end from the underlying position.
 
         Returns:
             int: [description]
         """
         return self._position.end
-    
-    def schema(self) -> Dict[str, Any]:
+
+    def schema(self) ->Dict[str, Any]:
         """Return the schema as a dictionary mapped name : value
 
         Returns:
             Dict[str, Any]: A dictionary mapped name value.
         """
-        if self._missing is not None and self._value == self._missing:
-            val = None
-        else:
-            val = self._value
-        return { 'measure': self._name, 'value': val }
-    
+        return {self._name: self._value}
 
-    def set_value(self, value: str) -> "Measure":
+    def set_value(self, value: str) ->'Measure':
         """Set the value of the string on the Measure instance returning self.
 
         Returns:
             Measure: the instance.
         """
-        self._value = value 
+        self._value = value
         return self
 
 
