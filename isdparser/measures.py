@@ -73,10 +73,6 @@ class Measure(object):
         Returns:
             Dict[str, Any]: A dictionary mapped name value.
         """
-        if self._missing is not None and self._value == self._missing:
-            val = None
-        else:
-            val = self._value
         return { 'measure': self._name, 'value': val }
     
 
