@@ -113,8 +113,7 @@ class ISDRecordFactory(object):
     
     def _extract(self, section, name):
         for m in section.measures():
-            if name == m.name:
-                return m._value 
+            pass
 
 
     def _create_key(self, section, key=()):
