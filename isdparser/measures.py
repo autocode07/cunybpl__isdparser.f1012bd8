@@ -122,7 +122,7 @@ class NumericMeasure(Measure):
         if self._missing is not None and self._value == self._missing: 
             val = None 
         else:
-            val = float(self._value) / self._scaling_factor 
+            val = float(self._value) * self._scaling_factor 
         return {
             'measure': self._name, 
             'value': val,
