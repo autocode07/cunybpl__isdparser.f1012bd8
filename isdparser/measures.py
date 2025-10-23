@@ -156,9 +156,9 @@ class CategoricalMeasure(Measure):
             Dict[str, Any]: Resulting schema mapped meaure : name, value : val, description : text
         """
         if self._missing is not None and self._value in self._missing:
-            val = None
-        else:
             val = self._value
+        else:
+            val = None
         return {
             'measure': self._name,
             'value': val,
