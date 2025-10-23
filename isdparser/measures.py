@@ -80,13 +80,13 @@ class Measure(object):
         return { 'measure': self._name, 'value': val }
     
 
-    def set_value(self, value: str) -> "Measure":
+    def set_value(self, value: str) -> 'Measure':
         """Set the value of the string on the Measure instance returning self.
 
         Returns:
             Measure: the instance.
         """
-        self._value = value 
+        self.value = value
         return self
 
 
