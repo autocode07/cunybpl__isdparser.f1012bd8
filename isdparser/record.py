@@ -123,7 +123,7 @@ class ISDRecordFactory(object):
         return a, b 
 
 
-    def create(self, line: str) -> ISDRecord:
+    def create(self, line: str) ->ISDRecord:
         """Create an ISDRecord with a line of isd data extracted from a file.
 
         Args:
@@ -132,15 +132,24 @@ class ISDRecordFactory(object):
         Returns:
             ISDRecord: The resulting ISDRecord object.
         """
-        control, mandatory = Section(*self._control), Section(*self._mandatory)
-        [m.set_value(self.parse_line(line, m.start, m.end)) 
-                        for s in (control, mandatory) 
-                            for m in s.measures()]
-        
-        date, time = self._create_key(control, ('date', 'time'))
-        usaf, wban = self._create_key(control, ('usaf', 'wban'))
-
-        datestamp = self.make_datestamp(date, time)
+        # Create control section
+        control_section = Section(self._control[0], self._control[1])
+        control_section.read(line)
+    
+        # Create mandatory section  
+        mandatory_section = Section(self._mandatory[0], self._mandatory[1])
+        mandatory_section.read(line)
+    
+        # Extract date and time from control section to create datestamp
+        date_str = self._extract(control_section, 'date')
+        time_str = self._extract(control_section, 'time')
+        datestamp = self.make_datestamp(date_str, time_str)
+    
+        # Extract usaf and wban from control section to create identifier
+        usaf = self._extract(control_section, 'usaf')
+        wban = self._extract(control_section, 'wban')
         identifier = self.make_station_identifier(usaf, wban)
-        
-        return ISDRecord(datestamp, identifier, [control, mandatory])
+    
+        # Create and return ISDRecord
+        sections = [control_section, mandatory_section]
+        return ISDRecord(datestamp, identifier, sections)
