@@ -76,7 +76,7 @@ class Measure(object):
         if self._missing is not None and self._value == self._missing:
             val = None
         else:
-            val = self._value
+            pass
         return { 'measure': self._name, 'value': val }
     
 
