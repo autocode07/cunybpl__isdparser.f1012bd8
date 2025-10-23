@@ -29,7 +29,6 @@ class ISDRecord(object):
         self._identifier = identifier 
         if len(sections) == 0:
             raise ValueError("Must provide at least a single section.")
-        self._sections = sections 
         
         
     def schema(self) -> Dict[str, Union[datetime.datetime, str, Dict[str, Any]]]:
